@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+      color: #222;
+    }
+
+    #createBox {
+      display: flex;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+
+    #createButton {
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      padding: 10px 20px;
+      text-decoration: none;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #createButton:hover {
+      background-color: #388E3C;
+    }
+
+  
+    #tableBox {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    table {
+      width: 90%;
+      max-width: 900px;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    thead {
+      background-color: #1976D2;
+      color: white;
+    }
+
+    thead td {
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    tbody td {
+      border-bottom: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    tbody tr:hover {
+      background-color: #f1f1f1;
+    }
+
+
+    .action-button {
+      display: inline-block;
+      padding: 6px 14px;
+      margin: 4px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .edit-button {
+      background-color: #ff9800;
+      color: white;
+    }
+
+    .edit-button:hover {
+      background-color: #e68900;
+      transform: scale(1.05);
+    }
+
+    .delete-button {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .delete-button:hover {
+      background-color: #d32f2f;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>Task Dashboard</h1>
+
+  <div id="createBox">
+    <a id="createButton" href="/tasks/create">+ Create Task</a>
+  </div>
+
+  <div id="tableBox">
+    <table>
+      <thead>
+        <tr>
+          <td>S.No</td>
+          <td>Task Name</td>
+          <td>Description</td>
+          <td>Updated</td>
+          <td>Actions</td>
+        </tr>
+      </thead>
+      <tbody>
+        <% tasks.forEach(function(task, index){ %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= task.taskName %></td>
+            <td><%= task.description %></td>
+            <td><%= new Date(task.updatedAt).toLocaleString() %></td>
+            <td>
+              <a class="action-button edit-button" href="/tasks/update/<%= task.id %>">Edit</a>
+              <a class="action-button delete-button" href="/tasks/delete/<%= task.id %>">Delete</a>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
